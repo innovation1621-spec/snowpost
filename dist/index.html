@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>平安夜来信 · 12.24</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}body{margin:0;background:#11183b;color:#532439;font:bold 17px monospace;overflow:hidden;user-select:none}canvas,#town,#shade{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}#town{background:url(town.png) center/100% 100% no-repeat}button{font:inherit;color:inherit;border:none;background:none;cursor:pointer;padding:0}button:focus-visible{outline:3px solid white;outline-offset:6px}.wood{background:linear-gradient(#ffedb3,#ffd789);border:3px solid #612939;box-shadow:inset 0 0 0 3px #df8a3d,0 0 0 2px #301932,0 4px #301932;border-radius:6px;padding:10px 16px;text-shadow:0 1px #fff4ba;letter-spacing:1px}.wood:active{transform:translateY(2px)}header{z-index:4;position:fixed;left:4%;right:4%;top:max(4%,env(safe-area-inset-top));display:flex;justify-content:space-between;pointer-events:none}header button{pointer-events:auto}#music{z-index:5;font-size:22px;width:48px;padding:0;position:relative}#music.off:after{content:"";position:absolute;width:28px;height:3px;background:#b82d30;transform:rotate(-45deg);left:7px;top:19px}#walk,#mail{position:fixed;transform:translate(-50%,-100%)}#hint,#actions{position:fixed;bottom:max(5%,env(safe-area-inset-bottom));left:0;width:100%;text-align:center}#hint button{padding:12px 24px}b{color:#bf2832}#shade{background:#0a103ac9;display:grid;place-items:center;animation:in .5s;perspective:1300px;image-rendering:auto}#book{width:min(92vw,106dvh,1080px);aspect-ratio:1.5;position:relative;box-shadow:0 14px 44px #050b27;animation:pop .6s both}img{width:100%;height:100%;display:block;position:absolute;inset:0}#front{transform-origin:left;transition:transform .85s,filter .85s;backface-visibility:hidden}.opened #front{transform:rotateY(-145deg);filter:brightness(.5)}#actions{display:flex;justify-content:center;gap:16px}#open b{display:inline-block;animation:pulse 1s infinite}#wish{position:absolute;top:12%;color:#ffe6a6;text-shadow:0 2px #461c38;letter-spacing:2px;font-size:clamp(16px,3vw,24px)}[hidden]{display:none!important}@keyframes pulse{50%{transform:scale(1.35)}}@keyframes pop{from{transform:translate(24vw,18vh) scale(.05) rotate(9deg)}}@keyframes in{from{opacity:0}}@media(min-aspect-ratio:1/1){#wish{top:3%}#actions{bottom:3%}}@media(max-height:520px){#book{width:97dvh}.wood{padding:7px 12px;font-size:15px}#wish{top:2%}#actions{bottom:2%}}
+body:has(#shade:not([hidden])) header div{visibility:hidden} @media(max-height:500px){body:has(#shade:not([hidden])) header{top:2%;right:2%}}</style>
+<div id=town></div><canvas id=scene></canvas><header><div class=wood><b>❄</b> 12.24 · 平安夜</div><button id=music class="wood off" aria-label="打开音乐">♫</button></header>
+<button id=walk aria-label="点击小人去取信"></button><button id=mail aria-label="前往邮箱"></button><div id=hint><button class=wood id=start><b>♥</b> 点击小人，去收信</button></div>
+<div id=shade hidden><div id=wish hidden>愿你岁岁平安，年年有惊喜</div><button id=book aria-label="打开生日贺卡"><img src=card.png alt="平安夜生日贺卡"><img id=front src=cover.png alt="生日信封 12.24"></button><div id=actions><button class=wood id=openCard><b>♥</b> 点击拆信</button><button class=wood hidden id=again>再走一次</button></div></div>
+<script>
+const $=id=>document.getElementById(id),c=$('scene'),g=c.getContext('2d'),R=Math.round
+let W,H,u,bg,mode=0,when=0,sound=false,chosen=false
+function resize(){
+ W=c.width=innerWidth;H=c.height=innerHeight;u=Math.max(2,R(Math.min(H/157,W/108)));bg=Math.max(W,H*1.25);$('town').style.width=bg+'px'
+}
+onresize=resize;resize()
+const song=new Audio('bells.mp3')
+song.loop=true
+song.preload='auto'
+function sync(){
+ sound=!song.paused
+ $('music').classList.toggle('off',!sound)
+ $('music').setAttribute('aria-label',sound?'暂停生日快乐歌':'播放生日快乐歌')
+ $('music').setAttribute('aria-pressed',String(sound))
+}
+song.onplay=song.onpause=sync
+function playSong(){song.play().catch(sync)}
+$('music').onclick=()=>{chosen=true;if(song.paused)playSong();else song.pause()}
+sync()
+const pal={x:'#261833',h:'#472842',j:'#734056',r:'#b62239',s:'#f34342',w:'#fff6cf',p:'#ffcd98',a:'#e99376',b:'#713747',y:'#ffbd35',n:'#a7c1f8',d:'#415082',t:'#a85a39',m:'#e69547',e:'#ffe57a',k:'#23555b'}
+function tile(str,x,y){str.split('/').forEach((row,i)=>[...row].forEach((p,j)=>{if(pal[p]){g.fillStyle=pal[p];g.fillRect(x+j,y+i,1,1)}}))}
+function rect(x,y,w,h,col){g.fillStyle=pal[col]||col;g.fillRect(x,y,w,h)}
+const letter='xxxxxxxxxxxxx/xwwwwwwwwwwwx/xtwwwwwwwwwtx/xwttwwwwwttwx/xwwwtrrrtwwwx/xwwwrsrsrwwwx/xwwwtrrrtwwwx/xwttwwrwwttwx/xxxxxxxxxxxxx'
+function girl(step,blink){
+ for(let j of [-1,1]){let a=j*step*2;rect(8+j*2+a,24,4,5,'x');rect(9+j*2+a,25,2,2,'b');rect(8+j*2+a,28,5,2,'x');rect(9+j*2+a,28,3,1,'t')}
+ g.translate(0,step?-1:0)
+ tile('.......xxxxxxx/.....xxssssssrxx/....xssrrrrrrrsrx/...xsrrsssssrrrsx/..xxrxxxxxxxxxxxx/.xwwxwwwwwwwwwwwwx/.xwnxnnwwwwwwwwwnx/..xxxxxxxxxxxxxxxx/...xhhjjhhxhhhjhhx/..xhhjhhxxpxxhhjhx/..xhhxxxpppppxxhhx/..xhxxpppxppppppxx/..xhxapppxppppxppx/..xhxppppxppppxppx/.xhhxppaaapppppaax/.xhjhxppppprppppx/.xhhhhxxppppppxx/xhhxxrrrxxxxxxrx/xhxrrrssssyyssrx/xxrsxxrrrrrrrrxx/xrrxxrwwwrsywwrx/xxxrxrsssrryssrx/..xpxrsssrryssrpx/..xxxrrrrrryrrrxx/....xwwwwwwwwwwx/....xxxxxxxxxxxx',0,0)
+ if(blink){rect(9,11,1,2,'p');rect(14,12,1,1,'p')}
+}
+function box(open){
+ rect(8,11,5,16,'x');rect(9,12,3,14,'t');rect(9,17,1,8,'m')
+ tile('...xxxxxxxxxxxxxx/..xwwwwwwwwwwwwwwx/.xwwwwwwwwwwwwwwwwx/xnnnnnnnnnnnnnnnnnnx/xrrrrrrrxsssssssssrx/xrsssssrxsssyyyyysrx/xrxxxxxrxsssyyysssrx/xryyyyyrxsssysssssrx/xrrrrrrrxsssysssssrx/xrsssssrxsssysrsssrx/xrsssssrxsssssssssrx/xrrrrrrrxrrrrrrrrrrx/xxxxxxxxxxxxxxxxxxxx',0,2)
+ if(open){rect(1,7,7,6,'x');rect(-4,13,12,2,'r');rect(-4,15,12,1,'x')}
+ tile('...wwnnwwwwnnww/..nnnnnnnnnnnnnn',0,25)
+}
+const flakes=Array.from({length:230},()=>[Math.random(),Math.random(),Math.random()])
+function place(el,x,y,w,h){Object.assign($(el).style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})}
+function draw(t){
+ let dt=t-when,p=mode?Math.min(1,dt/3400):0,base=R(H*.812),distance=Math.max(W*.49,38*u),left=W*.25,cam=Math.max(0,distance-W*.49),x=R(left+p*(distance-cam)),mx=R(left+distance+22*u-cam*p)
+ if(mx>W-12*u){let adjust=mx-W+12*u;mx-=adjust;x-=adjust*p}
+ $('town').style.left=R((W-bg)/2+Math.min(cam/2,(bg-W)/2)*(1-p*2))+'px'
+ g.clearRect(0,0,W,H)
+ function at(X,Y,w,fn){g.save();g.translate(X,Y);g.scale(u,u);g.fillStyle='#56569477';g.beginPath();g.ellipse(0,0,w,2,0,0,7);g.fill();fn();g.restore()}
+ for(let i=1;i<p*16;i++){g.fillStyle='#777ec775';g.fillRect(R(x-(p-i/16)*distance)-2*u,base+(i%2?0:-u),3*u,u)}
+ at(mx,base,13,()=>{g.translate(-10,-27);box(mode&&dt>3600);if(!mode||dt<3600){g.translate(4,-10+R(Math.sin(t/260)));g.shadowColor='#ffe479';g.shadowBlur=12;tile(letter,0,0)}})
+ at(x,base,10,()=>{g.translate(-10,-30);girl(mode&&p<1?[0,1,0,-1][Math.floor(dt/130)%4]:0,t%3300<130)
+ if(!mode){let h=-10+R(Math.sin(t/210));tile('..xxxxxxx/.xwwwwwwwx/xwrrrwr rrwx/xwrrrrrrrwx/xwwrrrrrwwx/.xwwrrrwwx/..xwwrwwx/...xxwxx/.....x'.replace(' ',''),5,h)}})
+ place('walk',x,base,27*u,42*u);place('mail',mx,base,26*u,39*u)
+ for(let [a,b,z] of flakes){let size=1+R(z*z*3);g.fillStyle='rgba(255,255,255,'+(.35+z*.65)+')';g.fillRect(R((a*W+Math.sin(t/1400+b*20)*18+t*.009)%W),R((b*H+t*(.022+.057*z))%H),size,size)}
+ if(mode===1&&dt>3600){let q=Math.min(1,(dt-3600)/850);g.save();g.translate(mx-5*u-q*W*.13,base-20*u-q*H*.31);g.scale(u*(1+q*2),u*(1+q*2));tile(letter,-6,-4);g.restore()
+ if(dt>4500){mode=2;$('shade').hidden=false;$('openCard').focus();}}
+ requestAnimationFrame(draw)
+}
+function go(){if(mode)return;mode=1;when=performance.now();for(let id of ['hint','walk','mail'])$(id).hidden=true;if(!chosen)playSong()}
+$('start').onclick=$('walk').onclick=$('mail').onclick=go
+function flip(){if(mode<2)return;mode=mode===2?3:2;let yes=mode===3;$('book').classList.toggle('opened',yes);$('wish').hidden=$('again').hidden=!yes;$('openCard').textContent=yes?'回看封面':'♥ 点击拆信';$('book').setAttribute('aria-label',yes?'回看封面':'打开生日贺卡');}
+$('openCard').onclick=$('book').onclick=flip
+$('again').onclick=()=>{flip();song.currentTime=0;mode=0;$('shade').hidden=true;for(let id of ['hint','walk','mail'])$(id).hidden=false}
+requestAnimationFrame(draw)
+</script></html>
