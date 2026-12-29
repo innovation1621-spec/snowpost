@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>707 号房 · 新年来信</title><meta name="theme-color" content="#efc7be"><link rel="stylesheet" href="./style.css"><script>function fit(){document.documentElement.style.setProperty("--unit",innerHeight/100+"px")}fit();window.addEventListener("resize",fit)</script>
+<body>
+<div id="scene"><div id="stage"><div class="render" role="img" id="art" aria-label="707 粉色微缩卧室"></div><div id="wheel"></div><div id="ping">✉</div><div id="spots"></div></div><canvas id="live" hidden></canvas></div>
+<div id="hud" hidden>
+<button id="orbit" hidden>自由 3D</button><button id="home">回到房间</button><button id="list">探索物品</button>
+<div id="menu" hidden></div>
+<div id="caption"></div></div>
+<div id="overlay" hidden></div>
+<div id="entry">
+<div id="door"></div>
+<button id="lock" aria-label="打开房门"></button>
+<button id="key" aria-label="707 钥匙">
+<svg viewBox="0 0 280 110" fill="url(#gold)" stroke="#774427" stroke-width="2">
+<defs><linearGradient id="gold" x2="0.2" y2="1"><stop stop-color="#9f5929"/><stop offset=".24" stop-color="#fff3ae"/><stop offset=".43" stop-color="#db9143"/><stop offset=".58" stop-color="#ffeb9e"/><stop offset="1" stop-color="#aa572b"/></linearGradient></defs>
+<path d="M84 44H257Q270 52 257 59H251V84H240V74H231V84H216V59H84Z"/><path d="M112 49H256" stroke="#fff7c7" stroke-width="3"/>
+<path fill-rule="evenodd" d="M96 52C77 1 40 1 41 22C9 6 0 44 20 52C0 64 11 99 41 82C40 105 76 103 96 52ZM80 52C70 26 51 19 51 41C20 20 17 48 40 52C17 58 20 85 51 64C51 86 70 77 80 52Z"/>
+<circle cx="54" cy="52" r="12"/><circle cx="54" cy="52" r="8" fill="#b02244"/><circle cx="51" cy="49" r="3" fill="white" stroke="none"/>
+<rect x="89" y="36" width="13" height="31" rx="5"/><rect x="103" y="40" width="7" height="24" rx="3"/><rect x="202" y="40" width="7" height="24" rx="3"/></svg></button>
+<div id="hint">轻点钥匙，或拖到门锁</div></div>
+<button id="audio" aria-label="音效" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="off" d="M2 2l20 20" stroke-width="3"/></svg></button>
+<input type="file" id="pick" accept="audio/*" hidden><script type="module" src="./room.js"></script>
+<!--The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+--></body></html>

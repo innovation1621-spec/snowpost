@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROOM 707 | 新年来电</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ece7df;color:#191518;font:16px Arial,"PingFang SC",sans-serif;overflow:hidden;user-select:none}body:before{content:"";position:fixed;inset:0;background:url(desk.webp) center/100% 100% no-repeat}
+button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:active{filter:brightness(.83)}button:focus-visible{outline:3px solid #d02a63}
+main{position:absolute;left:50%;top:50%;width:430px;height:800px;transform:translate(-50%,-50%) scale(var(--k,1));text-align:center}
+h1{font:900 83px/.9 'Times New Roman',serif;letter-spacing:-7px;transform:scaleX(.93);margin:36px 0 10px}h1 i{color:#ae0b27;letter-spacing:-5px;margin-left:7px}header small{font:bold 13px monospace;letter-spacing:3px}header,.prompt{transition:.32s}.opened header,.opened .prompt{opacity:0;visibility:hidden}
+#sound{position:fixed;top:17px;right:17px;background:#19171a;color:white;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px #fff9;z-index:3}#sound[aria-pressed=true] .mute{display:none}
+#phone{width:264px;height:370px;position:absolute;top:216px;left:83px;perspective:1450px;transition:transform .72s;transform:rotate(-8deg);filter:drop-shadow(8px 16px 9px #301b2959) drop-shadow(2px 3px 2px #19091570)}
+.opened #phone{transform:translateY(180px)}
+#lid,.base,.face{position:absolute;inset:0;border-radius:27px 27px 43px 43px}
+.base,.face{background:linear-gradient(105deg,#ad7685,#f8c3d5 6%,#ffe5ee 22%,#efabc1 58%,#f6c2d2 90%,#995568);border:2px solid #744553;box-shadow:inset 0 0 0 2px #ffeeef,inset 0 -4px 5px #743844,inset 0 6px 7px #fff,0 4px 0 #6a525d,0 7px 0 #f8d8e0,0 10px 0 #825763}
+#lid{transform-origin:50% 0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.25,.65,.32,1);z-index:2}.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}.opened #lid{transform:rotateX(180deg)}.inside{transform:rotateX(180deg);border-radius:40px 40px 23px 23px;box-shadow:inset 0 0 0 2px #fff,inset 0 -6px 6px #884959,inset 0 5px 9px white}
+#front{display:flex;align-items:center;flex-direction:column;overflow:hidden;background:linear-gradient(115deg,#bd718c,#ffccdd 8%,#ffe5eb 25%,#f8b9ce 45%,#ed9fba 75%,#ffc8dc 94%,#ab5c77)}
+#front:before{content:"";position:absolute;inset:8px;border:1px solid #a3566966;border-radius:22px 22px 34px 34px;box-shadow:0 1px #fff9;pointer-events:none}
+.hinge{position:absolute;top:-11px;left:6px;width:252px;height:32px;border:1px solid #73475a;border-radius:9px;z-index:5;background:linear-gradient(90deg,transparent 17%,#644953 17.5%,white 18%,transparent 19% 81%,#694854 82%,white 82.5%,transparent 83%),linear-gradient(#754d5b,#ffebf2 14%,#ffc5d5 27%,#eeafc1 53%,#ab647a 83%,#754b5b 96%,white)}
+.lens{margin:40px 0 18px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 43% 38%,white 2%,#746baa 5%,#131421 14%,#302d43 24%,#100e15 26% 44%,#524854 46% 48%,transparent 50%),conic-gradient(#777,#fff,#888,#fff,#555,#fff,#777);box-shadow:0 1px 3px #704354,0 2px white;position:relative}.lens:before,.lens:after{content:"";position:absolute;top:16px;left:-25px;width:10px;height:10px;border-radius:50%;background:#fff8d4;box-shadow:0 0 0 2px #ae8390}.lens:after{left:58px;background:#ff144c;box-shadow:0 0 12px #f03;animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.25}}
+.lcd{width:202px;height:144px;background:linear-gradient(140deg,#34242f,#170f1d 60%);border-radius:18px;border:4px solid #49313d;box-shadow:0 0 0 2px #fff,0 0 0 4px #a77c87,0 3px 0 4px white,inset 0 0 8px #000;color:#ffc1d7;font:bold 16px monospace;text-shadow:0 0 7px #ff5399;animation:on .9s}
+@keyframes on{0%,42%{color:#201920;text-shadow:none;filter:brightness(.35)}}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 11px;font:bold 13px monospace;letter-spacing:1px}.mail{display:block;margin:6px auto 11px;animation:float 2s ease-in-out infinite;filter:drop-shadow(0 0 5px #ff50995e)}
+@keyframes float{50%{transform:translateY(-4px)}}
+.brand{margin-top:39px;font:bold italic 22px Georgia;letter-spacing:2px;color:#895365;text-shadow:0 1px #fff}.holes{width:45px;height:7px;background:radial-gradient(#71374d 1px,transparent 2px) 0 0/7px 7px;margin-top:11px}
+.chain{position:absolute;left:239px;top:-5px;width:130px;overflow:visible;pointer-events:none;transform-origin:12px 4px;animation:sway 4s infinite ease-in-out;z-index:6}@keyframes sway{50%{transform:rotate(5deg)}}
+.prompt{position:absolute;bottom:68px;width:100%;left:0;font-weight:bold;letter-spacing:3px}.prompt span{background:#20191d;color:#fff9f6;padding:13px 31px;border-radius:40px;box-shadow:0 3px #ad092b}.prompt b{color:#ffa7c5}
+.buzz{animation:buzz .45s .32s}@keyframes buzz{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
+.speaker{width:58px;height:7px;border-radius:6px;margin:16px auto 11px;background:repeating-linear-gradient(90deg,#442330 0 2px,#825768 2px 4px);box-shadow:0 2px white}
+#screen{margin:auto;background:#fff7ef;width:238px;height:293px;border:8px solid #281b25;box-shadow:0 0 0 2px #fff;border-radius:17px;overflow:hidden;position:relative}
+#screen .bar{background:#331c2b;color:#ffccdc;height:24px}#content{height:253px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;padding:9px;background:repeating-linear-gradient(#fff8f3 0 3px,#f9eced 3px 4px);line-height:1.55}
+#content strong{color:#a90c36;font-size:19px}#content small{font:bold 13px monospace;color:#984056}#content button{background:#ab1237;color:white;border-radius:6px;padding:6px 14px;font-size:15px}
+#content img{width:190px;height:152px;object-fit:cover;border:5px solid white;box-shadow:0 1px 5px #3114}
+.base{padding:34px 15px 0}.keys,.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button,.pad button,#close{border-radius:12px;background:linear-gradient(#fff6f9,#f8d5e0 60%,#e7a6be);box-shadow:inset 0 1px 2px white,0 2px 1px #9e6276,0 3px 1px #fff9;border:1px solid #b68192;font:bold 16px Arial;height:40px}
+.keys button:nth-child(2){grid-row:span 2;height:88px;border-radius:50%;background:radial-gradient(ellipse,#ffdeec 40%,#b88096 43%,#fff 46%,#eaa5bf 63%,white 68%,#a46977);color:#9f2143}
+.keys button:nth-child(4){color:#08744d}.keys button:last-child{color:#b00031}
+.pad{margin-top:15px;gap:9px 7px}.pad button{font:bold 22px Arial;height:42px}.pad small{font:10px Arial;margin-left:4px}#close{position:absolute;top:755px;left:160px;width:110px;display:none}.opened #close{display:block}
+@media(max-aspect-ratio:1/1){body:before{background-size:138% 100%;background-position:center}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff0 0%,#f6eee700 30%);z-index:-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body:before{background:none}body{background:transparent}header,.prompt{display:none}#phone{top:216px}#front .lens{width:60px;height:8px;margin:42px 0 22px;background:#aa7789}#front .brand{margin-top:18px;border:2px solid #b07e8e;border-radius:35px 35px 50px 50px;width:148px;height:76px;font-size:0;box-shadow:inset 0 3px 7px #fff}#front .brand:after{content:"";display:block;width:42px;height:20px;margin:15px auto;background:#eaa2b5;border:2px solid #966879;border-radius:9px 9px 24px 24px}.holes{display:none}#front .lcd{background:linear-gradient(120deg,#dce0fb,#aaa9ce);color:#3f3659;text-shadow:none}#front svg{background:#76698d;border-radius:8px}#sound{right:16px}#phone:before{content:"";position:absolute;top:-40px;left:18px;width:22px;height:53px;border-radius:12px;background:linear-gradient(90deg,#c38795,#fff1f5,#d196ab);border:2px solid #854459}.opened #phone:before{display:none}#front .lens:after{background:#83ff8b;box-shadow:0 0 9px #3ffa44}#front .lens:before{display:none}body{-webkit-text-size-adjust:100%}#sound{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}</style><style>#phone:before,.chain{display:none}
+body:not(.opened) .base,body:not(.opened) .hinge{visibility:hidden}
+#front{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;left:-198px;top:-99px;width:545px;height:545px;border-radius:0;border:0;background:transparent url(mobile.webp) center/contain no-repeat;box-shadow:none}
+#front:before,#front>*{display:none}
+.opened #front{pointer-events:none}
+body:not(.opened) #phone{transform:translate(50px,-21px) rotate(-5deg) scale(.9)}
+@media(max-aspect-ratio:3/4){body:not(.opened) #phone{transform:translate(57px,-20px) rotate(-3deg) scale(.85)}}
+.opened #phone{transform:translateY(170px)}
+.prompt{display:block;bottom:54px;font-size:16px;letter-spacing:0}
+.prompt span{background:#fff6f7;color:#a53b5d;box-shadow:0 4px 18px #68273335}
+.prompt b{color:#d9678d}
+.base,.inside{background:linear-gradient(110deg,#ffc4da,#ffe1ec 35%,#f4acc7 88%,#d181a8);border-color:#ca7fa0}
+.base{border-radius:18px 18px 58px 58px;padding:31px 21px 0}
+.base:before{content:"";position:absolute;inset:27px 12px 18px;background:linear-gradient(120deg,#fcf9f9,#e2dedf 45%,#fff);border-radius:21px 21px 48px 48px;box-shadow:inset 0 1px 6px #969398}
+.pad,.keys{position:relative;gap:7px 9px}
+.pad button,.keys button{background:linear-gradient(#fff,#ede7eb);border-color:#bcb5b9;color:#675964;box-shadow:inset 1px 2px 2px #fff,0 2px 1px #aca1a7;border-radius:10px;font-weight:500}
+.pad button{height:39px}.pad{margin-top:13px}
+.keys button:nth-child(2){background:radial-gradient(circle,#fff7fc 5%,#f4b6cc 52%,#e595b8 74%);border:2px solid #fff;clip-path:polygon(50% 0,68% 29%,100% 36%,80% 61%,83% 95%,50% 81%,18% 95%,20% 62%,0 37%,32% 29%);border-radius:0;color:#984b71;height:91px}
+.inside{border-radius:46px 46px 19px 19px}
+.inside:after{content:"♡　どきどき　♡";position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:15px;font-weight:900;color:#ef8cb7;-webkit-text-stroke:.5px white}
+#screen{border:6px solid #342a33;height:282px;width:232px}
+#screen .bar{background:#493846}
+.speaker{margin:17px auto 12px;width:46px}
+.hinge{background:linear-gradient(#f8a9c4,#ffe2ec,#f3a9c7 72%,#d07d9c);border-color:#bd7f97}
+#close{top:752px;background:#fff5fa;color:#922c58}
+#ribbon{position:absolute;top:12px;left:-121px;width:142px;height:282px;opacity:0;pointer-events:none}.opened #ribbon{opacity:1;transition:.65s}
+
+#screen #content{height:246px}
+#content button[data-k=zoom]{padding:0;overflow:hidden;background:none;cursor:zoom-in}
+#content button[data-k=zoom] img,.winter{display:block;width:auto;height:222px;max-width:none;max-height:none;aspect-ratio:1;object-fit:cover;object-position:50% 41.1%;border:0}
+#portrait{margin:auto;padding:0;border:0;background:none;overflow:hidden}
+#portrait::backdrop{background:#220f1be0}
+#portrait button{display:block;padding:0;cursor:zoom-out;background:none}
+#portrait .winter{height:min(79vh,112vw,960px);border:5px solid ivory}
+#portrait span{display:block;padding:12px;color:white;font-size:15px}
+</style>
+<button id="sound" aria-label="音效" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" style="vertical-align:middle" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9h4l5-4v14l-5-4H3z" fill="white"/><path d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="mute" d="M2 2l20 20" stroke="pink" stroke-width="3"/></svg></button>
+<main><header><h1>ROOM<i>707</i></h1><small>✦　NEW YEAR MAIL　✦</small></header>
+<div id="phone" class="buzz">
+<div class="base" inert><div class="keys"><button data-k="sms">短信</button><button data-k="ok">OK</button><button data-k="album">相册</button><button data-k="call">拨号</button><button data-k="back">返回</button></div><div class="pad"></div></div>
+<div id="lid"><button id="front" aria-label="翻开手机"><div class="lens"></div><div class="lcd"><div class="bar"><span>▂▄▆</span>07:07<span>▰▰▰</span></div>
+<svg class="mail" width="82" height="58" viewBox="0 0 41 29" fill="#ffc1d7"><path fill-rule="evenodd" d="M5 5H36V26H5Z M7 7V24H34V7Z"/><path d="M7 8l13.5 10L34 8M7 23l9-9m9 0 9 9" stroke="#ffc1d7" stroke-width="2" fill="none"/><path fill="#ff508b" d="M14 10h5v2h3v-2h5v2h2v5h-2v2h-2v2h-2v2h-5v-2h-2v-2h-2v-2h-2v-5h2Z"/><path d="M1 1h2v6H1zM0 3h5v2H0zM38 19h2v6h-2zM36 21h5v2h-5z"/></svg>
+<span id="notice">您有一条未读短信</span></div><div class="brand">Room 707</div><div class="holes"></div></button>
+<div class="face inside" inert><div class="speaker"></div><div id="screen"><div class="bar"><span>▂▄▆</span><span id="title">707</span><span>07:07</span></div><div id="content" aria-live="polite"></div></div></div></div>
+<div class="hinge"></div><svg id="ribbon" viewBox="0 0 142 282"><path d="M137 1 Q36 24 52 160" fill="none" stroke="#f7adc8" stroke-width="6"/><rect x="45" y="144" width="15" height="31" rx="4" fill="#d6cdd3"/><circle cx="52" cy="179" r="10" fill="none" stroke="#eee" stroke-width="4"/><path d="M52 193L65 212L90 215L72 236L76 262L52 251L28 262L32 236L13 215L37 212Z" stroke="#f7acc5" stroke-width="14" stroke-linejoin="round" fill="#f7acc5"/><path d="M45 217L53 205" stroke="#fff5fc" stroke-width="5" stroke-linecap="round"/></svg>
+<svg class="chain" viewBox="0 0 130 320"><defs><linearGradient id="metal"><stop stop-color="#29232b"/><stop offset=".28" stop-color="white"/><stop offset=".45" stop-color="#71686e"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#332735"/></linearGradient><radialGradient id="ruby" cx=".32" cy=".2" r=".8"><stop stop-color="#ffb5c7"/><stop offset=".25" stop-color="#ee174a"/><stop offset=".76" stop-color="#870022"/><stop offset="1" stop-color="#39001a"/></radialGradient></defs>
+<path d="M12 5Q86 -23 57 72Q35 107 41 41Q43 0 12 5" fill="none" stroke="#251923" stroke-width="3"/>
+<g id="links"></g><path d="M54 188C19 136 1 204 54 226C107 204 89 136 54 188Z" fill="url(#ruby)" stroke="url(#metal)" stroke-width="6"/><path d="M32 191q1-15 12-10" stroke="white" stroke-width="3" fill="none"/><path d="M92 121l6 25 24 5-24 6-6 29-6-29-22-6 22-5Z" fill="url(#metal)" stroke="#4c4145"/></svg>
+</div><button class="prompt"><span><b>✦</b>　您有一条未读短信 · 点击翻开　<b>✦</b></span></button><button id="close">合上手机</button></main><dialog id="portrait"><button onclick="this.closest(&quot;dialog&quot;).close()"><img class="winter" src="winter.webp" alt="冬夜的双人合照"><span>收起照片</span></button></dialog>
+<script>
+const $=s=>document.querySelector(s),content=$('#content'),specialDate=new URLSearchParams(location.hash.slice(1)).get('date')||'';
+function resize(){document.documentElement.style.setProperty('--k',Math.min(innerWidth/440,(innerHeight-30)/815,1.38))}
+resize();onresize=resize;
+for(let i=0;i<16;i++)for(let j=0;j<(i<10?2:1);j++)$('#links').innerHTML+='<ellipse cx="'+(j?52+i*4:50+Math.sin(i*.45)*6)+'" cy="'+(70+7*i)+'" rx="'+(i%2?3:5)+'" ry="6" fill="none" stroke="url(#metal)" stroke-width="3"/>'
+;[...'123456789*0#'].forEach((x,i)=>$('.pad').innerHTML+='<button data-k="'+x+'">'+x+'<small>'+['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ','','+',''][i]+'</small></button>')
+let openNow=false,mode='',number='',read=false,muted=location.hash.slice(1).includes("mute"),audio,timer
+function tone(f,d=.11,delay=0){
+if(muted||!window.AudioContext)return
+audio??=new AudioContext();audio.resume();let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.frequency.value=f;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.055,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d)}
+function buzz(){if(!muted)navigator.vibrate?.([80,45,90])}
+function show(m,title,html){clearTimeout(timer);mode=m;$('#title').textContent=title;content.innerHTML=html}
+function btn(k,label){return '<button data-k="'+k+'">'+label+'</button>'}
+function home(){number='';show('home','ROOM 707','<strong style="font-size:36px">07:07</strong><small>HAPPY NEW YEAR ♥</small>'+btn('sms',read?'查看新年短信':'✉  一条未读短信')+btn('album','打开相册'))}
+function flip(){openNow=!openNow;document.body.classList.toggle('opened',openNow);$('.base').inert=$('.inside').inert=!openNow;$('#front').inert=openNow;$('.prompt span').textContent=read?'点击翻开手机':'您有一条未读短信 · 点击翻开';home();tone(660);tone(openNow?990:440,.23,.09);buzz()}
+$('#front').onclick=$('.prompt').onclick=$('#close').onclick=flip
+$('#sound').onclick=()=>{muted=!muted;$('#sound').setAttribute('aria-pressed',String(!muted));if(muted)audio?.suspend();else tone(880)}
+function album(){show('album','相册 · 01/01',btn('zoom','<img src="winter.webp" alt="放大冬日合照">'))}
+function dial(){show('dial','拨号','<small>ROOM 707</small><strong style="font: bold '+(number.length>8?22:32)+'px monospace">'+(number||'＿')+'</strong>输入号码后按「拨号」'+btn('del','删除一位'))}
+function call(){
+if(!number){dial();return}
+if(number!=='707'&&(!specialDate||number!==specialDate)){show('error','未接通','<strong>无人接听</strong>试试短信里的房间号。'+btn('retry','重新拨号'));return}
+show('ring','正在呼叫','<strong style="font-size:34px">'+number+'</strong>正在接通…');buzz();tone(440,.5);tone(440,.5,.58)
+timer=setTimeout(()=>{show('gift','通话中 ♥','<strong>新年快乐，接到了吗？</strong><div>想把今年第一个愿望<br>留给你自己。<br>第二个就交给我吧。<br>我希望，等我们都老了，<br>还能挤在一起分一副耳机。</div>'+btn('back','挂断'))},1160)}
+function key(k){
+if(!openNow)return
+tone(k.length===1?480+'123456789*0#'.indexOf(k)*44:740)
+if(k==='ok')k=({home:'sms',dial:'call',album:'zoom',sms:'retry',error:'retry'})[mode]||'back'
+if(k==='sms'){read=true;$('#notice').textContent='一封新年短信';number='';show('sms','短信 · 00:00','<strong>来自 707 号房</strong><div>嘿，陪我一起跨年吧。<br>有句话我想亲口告诉你。<br>还记得我们的房间号吗？<br>按下 7、0、7，再拨号。<br>我在另一头等你。♥</div>'+btn('retry','去拨号'))}
+else if(k==='back')home()
+else if(k==='album'){number='';album()}
+else if(k==='zoom')$('#portrait').showModal()
+else if(k==='retry'){number='';dial()}
+else if(k==='call')call()
+else if(k==='del'){number=number.slice(0,-1);dial()}
+else if(/^[0-9*#]$/.test(k)){if(mode!=='dial')number='';if(number.length<12)number+=k;dial()}}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-k]');if(b)key(b.dataset.k)})
+document.addEventListener('keydown',e=>{if($('#portrait').open)return;if(e.key==='Enter'&&e.target.closest('button'))return;if(e.key==='Enter'&&!openNow)return flip();if(e.key==='Escape'&&mode==='home'&&openNow)return flip();let k=({Enter:'ok',Backspace:'del',Escape:'back'})[e.key]||e.key;if(k==='del'&&mode!=='dial')k='back';if(/^[0-9*#]$|^(ok|del|back)$/.test(k))key(k)})
+setInterval(()=>{if(!openNow&&!read&&!document.hidden){$('#phone').classList.remove('buzz');void $('#phone').offsetWidth;$('#phone').classList.add('buzz')}},6500)
+document.getElementById("sound").setAttribute("aria-pressed",!muted);</script></html>
